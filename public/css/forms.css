@@ -1,46 +1,74 @@
+/* White form box: sits in the normal page flow so tall forms are never cut off */
 .usrForms {
-    position: absolute;
-    padding-bottom: 10px;
-    top: 55%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 500px;
+    position: relative;
+    width: calc(100% - 32px);       /* leaves a small gap at the screen edges on phones */
+    max-width: 500px;               /* same size as before on a computer */
+    margin: 24px auto 40px;         /* centred left to right; the page adds room for the HOME bar */
+    padding-bottom: 24px;           /* buttons no longer touch the bottom edge */
     background: white;
     border-radius: 10px;
+    box-sizing: border-box;
 }
 
 .usrForms-header {
     font-size: 25px;
     text-align: center;
-    padding: 10px 0 10px 0;
+    margin: 0;
+    padding: 12px 20px;
     border-bottom: 1px solid silver;
 }
 
 .usrForms-subheader {
     font-size: 20px;
     text-align: center;
-    padding: 0 0 10px 0;
+    padding: 0 20px 10px;
 }
 
-.usrForms form {
-    padding: 0 40px;
+/* Inside the white box: the same 40px space from the edges on every page */
+.usrForms-body {
+    padding: 0 20px;
     box-sizing: border-box;
 }
 
+.usrForms form {
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* space between the last button and the next form (Update / Delete) */
+.usrForms form p {
+    margin: 16px 0 0;
+}
+
+@media only screen and (max-width: 500px) {
+    .usrForms form {
+        padding: 0;
+    }
+}
+
+/* Each field: the label gets its own strip above the typing area,
+   so it never sits on top of the line above or the text you type */
 form .col-md-6 {
     position: relative;
     border-bottom: 2px solid #adadad;
-    margin: 30px 0;
+    margin: 0 0 18px;
+    padding-top: 26px;
 }
 
 form .col-md-7 {
     position: relative;
-    margin: 30px 0;
+    margin: 0 0 18px;
+    padding-top: 26px;
+}
+
+form .col-md-7 br {
+    display: none;                  /* the <br> before the dropdown only added an empty line */
 }
 
 .col-md-6 input,
 .col-md-7 select {
-    width: 425px;
+    width: 100%;                    /* was 425px: fills the box at any screen size */
+    box-sizing: border-box;
     padding: 0 5px;
     height: 40px;
     font-size: 16px;
@@ -52,7 +80,7 @@ form .col-md-7 {
 .col-md-6 label,
 .col-md-7 label {
     position: absolute;
-    top: 50%;
+    top: 46px;                      /* middle of the typing area (26px label strip + half of 40px) */
     left: 5px;
     color: #adadad;
     transform: translateY(-50%);
@@ -61,10 +89,14 @@ form .col-md-7 {
     transition: .5s;
 }
 
+.col-md-7 select {
+    border: 1px solid #adadad;      /* the dropdown keeps a visible box */
+}
+
 .col-md-6 span::before {
     content: '';
     position: absolute;
-    top: 40px;
+    top: 100%;                      /* sits on the grey line at the bottom of the field */
     left: 0;
     width: 0%;
     height: 2px;
@@ -76,8 +108,24 @@ form .col-md-7 {
 .col-md-6 input:valid~label,
 .col-md-6 .input-cat-lbl,
 .col-md-7 .input-cat-lbl {
-    top: -5px;
+    top: 12px;                      /* floats up into its own strip, above the typing area */
     color: #2691d9;
+}
+
+/* Fields that already show their own text (placeholder or saved value) keep the label up,
+   so the label and the text never overlap */
+.col-md-6 input[placeholder]~label,
+.col-md-6 input:disabled~label {
+    top: 12px;
+    color: #2691d9;
+}
+
+/* error messages under a field */
+.usrForms .form-group > div[style*="color: red"],
+.usrForms .invalid-feedback {
+    display: block;
+    margin: 4px 0 8px 5px;
+    font-size: 14px;
 }
 
 .col-md-6 input:focus~span::before,

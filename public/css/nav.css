@@ -7,7 +7,10 @@ body {
     padding: 0;
     background-image: url("../imgs/residential.jpg");
     background-repeat: no-repeat;
-    height: 100vh;
+    background-size: cover;          /* photo always fills the whole screen */
+    background-position: center;
+    background-attachment: fixed;    /* photo stays still while the page scrolls */
+    min-height: 100vh;               /* grows with long pages instead of stopping at one screen */
 }
 
 .overlay {
@@ -115,17 +118,23 @@ nav .logo a {
 }
 
 .sidebar {
-    height: 100%;
+    height: 100vh;                   /* full screen height, top to bottom */
     width: 0;
     position: fixed;
-    z-index: 1;
+    z-index: 20;                     /* above the page and the HOME bar */
     top: 0;
+    bottom: 0;
     left: 0;
+    background-color: #0b1026;       /* night-sky colour behind the stars while the image loads */
     background-image: url("../imgs/stars_in_sky.jpg");
     background-repeat: no-repeat;
+    background-size: cover;          /* stars fill the whole sidebar, all the way down */
+    background-position: center;
     overflow-x: hidden;
+    overflow-y: auto;                /* scrolls on short screens instead of cutting links off */
     transition: 0.5s;
     padding-top: 60px;
+    box-sizing: border-box;
 }
 
 .sidebar h2 {
@@ -172,6 +181,100 @@ nav .logo a {
 
 #app {
     transition: margin-left .5s;
+}
+
+/* Pages with a white form box: start just below the HOME bar
+   (same spacing on every page, not pushed down to the middle) */
+main:has(.usrForms) {
+    padding-top: 70px;
+}
+
+/* Cards on About us, Contacts and Testimonials.
+   Same look and hover effect as before, with even spacing inside. */
+#app .card {
+    display: flex;
+    flex-direction: column;          /* lets the button sit at the bottom of every card */
+    overflow: hidden;                /* nothing pokes out past the rounded corners */
+}
+
+#app .card-image {
+    width: auto;                     /* fits inside the card instead of a fixed width */
+    margin: 15px 15px 5px;           /* space around the picture, so it never touches the card edge */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#app .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;             /* whole logo visible, not stretched */
+    border-radius: 10px;
+}
+
+#app .card h2 {
+    padding: 12px 20px 0;
+}
+
+/* Testimonials: the two lower cards use bigger headings; match the other cards */
+#app .card h1 {
+    margin: 0.83em 0;                /* same spacing as the other card titles */
+    padding: 12px 20px 0;
+    font-size: 1.5em;                /* same size as the other card titles */
+    text-align: center;
+}
+
+#app .card h3 {
+    margin: auto 0 12px;             /* sits just above its button, at the bottom of the card */
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Testimonials: "Add Item" / "Add Report" line up at the bottom of their cards */
+#app .card > center {
+    padding: 10px 20px 24px;
+}
+
+#app .card .btn {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    text-decoration: none;           /* no underline on the button text */
+}
+
+#app .card p {
+    height: auto;
+    min-height: 110px;
+    padding: 0 20px 20px;
+}
+
+#app .card > a {
+    margin: auto 50px 20px;          /* "Contact Now" lines up at the bottom of every card */
+}
+
+/* "Get Your Solar System Today!" under the About us cards: same outlined white text as the page titles */
+#app section.container + h1 {
+    margin: 30px 0 40px;
+    color: black;
+    -webkit-text-fill-color: white;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: black;
+}
+
+/* Rounded corners on the white panels of the Catalog and RC Testimonials pages,
+   to match the other white boxes */
+.min-h-screen > div[style*="background-color: white"] {
+    border-radius: 15px;
+    padding-top: 10px;
+    margin: 20px 0;
+}
+
+/* Catalog filter lists (Item Type, Company): a little space between the links */
+.boxb a,
+.box {
+    display: inline-block;
+    margin: 4px 6px 4px 0;
+    padding: 2px 6px;
+    border-radius: 6px;              /* rounded filter buttons too */
 }
 
 
