@@ -204,7 +204,7 @@
   @forelse ($testimonials as $item)
     <div class="testimonial-item">
       <p>{{ $item->testimonial }}</p>
-      <small>by {{ $item->user->name ?? 'a former customer' }} @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}</small>
+      <small>by {{ $item->name ?? 'a former customer' }} @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}</small>
     </div>
   @empty
     <div class="testimonial-item">

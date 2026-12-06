@@ -42,7 +42,7 @@ Route::get('/contacts', function () {
 
 // Public page: shows every testimonial with who sent it and when (reports stay admin-only)
 Route::get('/testimonials', function () {
-    $testimonials = Feedback::with('user')->where('type', 'testimonial')->latest()->get();
+    $testimonials = Feedback::where('type', 'testimonial')->latest()->get();
     return view('testimonials')->with('testimonials', $testimonials);
 })->name('testimonials');
 

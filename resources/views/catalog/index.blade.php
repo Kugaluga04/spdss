@@ -96,9 +96,7 @@
             <a href="{{ url('/Guide') }}">Guide</a>
             <a href="{{ url('/contacts') }}">Contacts</a>
             <a href="{{ url('/testimonials') }}">Testimonials</a>
-            @if (Auth::check() && Auth::user()->role == 'SPDSSAdministrator')
-                <a href="{{ url('/feedback') }}">Feedback</a>
-            @endif
+            <a href="{{ url('/feedback') }}">Feedback</a>
             <a href="{{ url('/aboutus') }}">About us</a>
             <a href="{{ url('/FAQ') }}">FAQ</a>
         </div>

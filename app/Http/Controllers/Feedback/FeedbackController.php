@@ -17,19 +17,19 @@ class FeedbackController extends Controller
         // Any logged-in customer or admin can write a testimonial or a report.
         $this->middleware('catalog.access:SPDSSAdministrator,RegisteredCustomer')->only(['create', 'create2', 'store']);
 
-        // Only admins can see the Feedback page or delete anything.
-        $this->middleware('catalog.access:SPDSSAdministrator,null')->only(['index', 'destroy']);
+        // Anyone can view the Feedback page; only admins can delete.
+        $this->middleware('catalog.access:SPDSSAdministrator,null')->only(['destroy']);
     }
 
     /**
-     * Feedback page (admins only): every testimonial and report, newest first,
-     * with who sent it and when.
+     * Feedback page (open to everyone): every testimonial and report, newest first,
+     * with who sent it and when. The Delete button only shows for admins.
      *
      * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        $entry = Feedback::with('user')->latest()->get();
+        $entry = Feedback::latest()->get();
 
         return view('feedback/index')->with('feedback', $entry);
     }
@@ -62,7 +62,7 @@ class FeedbackController extends Controller
         Feedback::create([
             'type' => $request->type,
             'testimonial' => $request->testimonial,
-            'user_id' => Auth::id(),
+            'name' => Auth::user()->name,
         ]);
 
         $message = $request->type == 'report'

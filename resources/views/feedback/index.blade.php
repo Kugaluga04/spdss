@@ -174,14 +174,15 @@
                 <h1 style="text-align: center;">Testimonials and Reports</h1>
                 <br>
 
-                {{-- Only admins reach this page (see FeedbackController), so the Delete button shows for everyone here --}}
                 <table id="feedbackTable">
                     <thead>
                         <tr>
                             <th>Type</th>
                             <th>Message</th>
                             <th>Sent by</th>
-                            <th></th>
+                            @if (Auth::check() && Auth::user()->role == 'SPDSSAdministrator')
+                                <th></th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -190,9 +191,10 @@
                             <td><span class="fb-type {{ $item->type }}">{{ ucfirst($item->type) }}</span></td>
                             <td>{{ $item->testimonial }}</td>
                             <td class="fb-meta">
-                                by {{ $item->user->name ?? 'a former customer' }}<br>
-                                @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}
+                                {{ $item->name ?? 'a former customer' }} @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}
                             </td>
+                            {{-- Delete only for admins --}}
+                            @if (Auth::check() && Auth::user()->role == 'SPDSSAdministrator')
                             <td>
                                 {!! Form::open(['method' =>'delete', 'action' =>
                                 ['App\Http\Controllers\Feedback\FeedbackController@destroy',
@@ -200,6 +202,7 @@
                                 {!! Form::submit('Delete', ['class' => 'admin-btn', 'onclick' => 'ConfirmDelete()']) !!}
                                 {!! Form::close() !!}
                             </td>
+                            @endif
                         </tr>
                         @empty
                         <tr>

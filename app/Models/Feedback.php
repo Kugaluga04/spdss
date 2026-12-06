@@ -10,6 +10,13 @@ class Feedback extends Model
     use HasFactory;
     protected $fillable = [
                             'type',
-                            'testimonial'
+                            'testimonial',
+                            'name'
     ];
+
+    // The account that sent this testimonial or report
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
