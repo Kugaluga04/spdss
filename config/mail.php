@@ -84,7 +84,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
+        // Falls back to MAIL_USERNAME when MAIL_FROM_ADDRESS is blank, so Gmail always has a sender
+        'address' => env('MAIL_FROM_ADDRESS') ?: env('MAIL_USERNAME', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 

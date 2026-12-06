@@ -13,7 +13,7 @@
             
 
                 {!! Form::text('testimonial', $feedback->testimonial, ['placeholder' =>
-                    'Please enter Your testimonial here...'], ['class' => 'form-control']) !!}
+                    'Please enter Your Testimonial here...'], ['class' => 'form-control']) !!}
             {!! Form::label('testimonial', 'Testimonial:') !!}
             </div>
             
