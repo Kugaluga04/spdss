@@ -66,7 +66,7 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
         $test = "Commercial";
-        if($data['Residential'] == "on")
+        if(!empty($data['Residential']))
         {
             $test = "Residential";
         }else {
@@ -78,7 +78,6 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
             'role' => 'RegisteredCustomer',
             'type' => $test,
-
         ]);
     }
 }

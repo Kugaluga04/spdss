@@ -8,7 +8,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>SPDSS</title>
-
+ 	<link rel="preload" href="{{ asset('imgs/residential.jpg') }}" as="image" type="image/jpeg" fetchpriority="high">
+ 	<link rel="preload" href="{{ asset('imgs/residential.webp') }}" as="image" type="image/webp" fetchpriority="high">
     <!-- Scripts -->
 
     <!-- Fonts -->

@@ -175,3 +175,32 @@ button[type="submit"]:hover,
     border-color: #2691d9;
     transition: .5s;
 }
+
+/* Register page: the "Residential" tick box sits on one line with its label,
+   like "Remember Me" on the login page, instead of a big box under a floating label */
+form .col-md-6:has(> input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: none;
+}
+
+form .col-md-6 > input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    accent-color: #2691d9;
+    cursor: pointer;
+}
+
+form .col-md-6:has(> input[type="checkbox"]) > label {
+    position: static;
+    transform: none;
+    color: #555;
+    font-size: 16px;
+    pointer-events: auto;
+    cursor: pointer;
+}
