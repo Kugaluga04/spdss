@@ -40,13 +40,12 @@ Route::get('/contacts', function () {
     return view('contacts');
 })->name('contacts');
 
+// Public page: shows every testimonial with who sent it and when (reports stay admin-only)
 Route::get('/testimonials', function () {
-    return view('testimonials');
+    $testimonials = Feedback::with('user')->where('type', 'testimonial')->latest()->get();
+    return view('testimonials')->with('testimonials', $testimonials);
 })->name('testimonials');
 
-Route::get('/feedback', function () {
-return view('feedbacks');
-})->name('feedback');
 Route::get('/insurance', function () {
     return view('insurance');
 })->name('insurance');
@@ -57,10 +56,8 @@ Route::get('/calculator', function () {
 
 Route::get('/filter/{company}', [App\Http\Controllers\CatalogController::class, 'filter']);
 
-Route::get('/create2', function () {
-    $feedback = new Feedback;
-    return view('feedback/create2')->with('feedback', $feedback);
-})->name('feedback.create2');
+// "Add Report" goes through the controller so the login check applies to it too
+Route::get('/create2', [FeedbackController::class, 'create2'])->name('feedback.create2');
 
 Auth::routes();
 
@@ -69,7 +66,8 @@ Route::post('/calculate', 'Calculator@calculatefunc');
 
 
 Route::resource('catalog', CatalogController::class);
-Route::resource('feedback', FeedbackController::class);
+// show, edit and update were never finished, so only these four routes exist
+Route::resource('feedback', FeedbackController::class)->only(['index', 'create', 'store', 'destroy']);
 
 Route::get('catalog/filter/sale_type/{type}', function ($type) {
     $items = Catalog::all()->where('sale_type',$type);

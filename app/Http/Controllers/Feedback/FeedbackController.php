@@ -11,25 +11,26 @@ use Illuminate\Support\Facades\Auth;
 
 class FeedbackController extends Controller
 {
+    public function __construct()
+    {
+        // Same check as the catalog: not logged in (or wrong role) = back to the login page with a message.
+        // Any logged-in customer or admin can write a testimonial or a report.
+        $this->middleware('catalog.access:SPDSSAdministrator,RegisteredCustomer')->only(['create', 'create2', 'store']);
+
+        // Only admins can see the Feedback page or delete anything.
+        $this->middleware('catalog.access:SPDSSAdministrator,null')->only(['index', 'destroy']);
+    }
+
     /**
-     * Display a listing of the resource.
+     * Feedback page (admins only): every testimonial and report, newest first,
+     * with who sent it and when.
      *
      * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        $user = Auth::user();
+        $entry = Feedback::with('user')->latest()->get();
 
-        if($user->role == "SPDSSAdministrator")
-        {
-            $entry = feedback::all();
-        }
-        else
-        {
-            $entry = Feedback::all()->where('type', '=', 'testimonial');
-        }
-
-        //$entry = Feedback::all();
         return view('feedback/index')->with('feedback', $entry);
     }
 
@@ -43,6 +44,7 @@ class FeedbackController extends Controller
         $feedback = new Feedback;
         return view('feedback/create')->with('feedback', $feedback);
     }
+
     public function create2()
     {
         $feedback = new Feedback;
@@ -50,53 +52,24 @@ class FeedbackController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Save a testimonial or report, with the account that sent it.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(FeedbackCreateRequest $request)
     {
-            Feedback::create([
-                'type' =>$request->type,
-              'testimonial' => $request->testimonial,
-      ]);
-    return redirect(url('testimonials'));
-    }
+        Feedback::create([
+            'type' => $request->type,
+            'testimonial' => $request->testimonial,
+            'user_id' => Auth::id(),
+        ]);
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show()
-    {
-        $entry = Feedback::findOrFail($id);
-        return view('testimonials')->with('entry', $entry);
-    }
+        $message = $request->type == 'report'
+            ? 'Thanks, your report was sent to the admins.'
+            : 'Thanks, your testimonial has been posted.';
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
+        return redirect(url('testimonials'))->with('status', $message);
     }
 
     /**

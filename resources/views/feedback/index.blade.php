@@ -114,6 +114,43 @@
         margin: auto;
       }
 
+      /* Feedback table: type badge, message, who sent it, when */
+      #feedbackTable {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 16px;
+      }
+
+      #feedbackTable th,
+      #feedbackTable td {
+          padding: 10px 8px;
+          border-bottom: 1px solid #e3e3e3;
+          text-align: left;
+          vertical-align: top;
+      }
+
+      #feedbackTable th {
+          border-bottom: 2px solid #adadad;
+      }
+
+      .fb-type {
+          display: inline-block;
+          padding: 2px 10px;
+          border-radius: 12px;
+          font-size: 14px;
+          font-weight: 700;
+          color: white;
+      }
+
+      .fb-type.testimonial { background: #2691d9; }
+      .fb-type.report      { background: #d9534f; }
+
+      .fb-meta {
+          color: #777;
+          font-size: 14px;
+          white-space: nowrap;
+      }
+
       .darken {
         position: fixed;
     background-color: rgba(0, 0, 0, 0.80);
@@ -130,35 +167,32 @@
     <br>
     <div class="con">
         <h3>Feedback</h3>
-    </div>    
+    </div>
     <section class="container">
 	<div class="relative flex items-top justify-center min-h-screen bg-gray-100 sm:items-center sm:pt-0" style="--bg-opacity: 0;">
             <div style="background-color: white; padding-left: 20px; padding-right: 20px; padding-bottom: 10px;">
-            <div class = "darken">
-            
-            </div>
-                <h1 style="text-align: center;">RC Testimonials</h1>
+                <h1 style="text-align: center;">Testimonials and Reports</h1>
                 <br>
-                
 
-<table id="feedbackTable">
+                {{-- Only admins reach this page (see FeedbackController), so the Delete button shows for everyone here --}}
+                <table id="feedbackTable">
                     <thead>
                         <tr>
-                            <th>List of all current Testimonials</th>
-                            
-                            @if (Auth::user()->role == 'SPDSSAdministrator')
-                                <th></th>
-                            @endif
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Sent by</th>
                             <th></th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($feedback as $item)
+                        @forelse ($feedback as $item)
                         <tr>
-                            <td>{{$item->testimonial}}</td>
-                            
-                            @if (Auth::user()->role == 'SPDSSAdministrator')
-                            
+                            <td><span class="fb-type {{ $item->type }}">{{ ucfirst($item->type) }}</span></td>
+                            <td>{{ $item->testimonial }}</td>
+                            <td class="fb-meta">
+                                by {{ $item->user->name ?? 'a former customer' }}<br>
+                                @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}
+                            </td>
                             <td>
                                 {!! Form::open(['method' =>'delete', 'action' =>
                                 ['App\Http\Controllers\Feedback\FeedbackController@destroy',
@@ -166,37 +200,16 @@
                                 {!! Form::submit('Delete', ['class' => 'admin-btn', 'onclick' => 'ConfirmDelete()']) !!}
                                 {!! Form::close() !!}
                             </td>
-                            @endif
                         </tr>
-                        @endforeach
+                        @empty
+                        <tr>
+                            <td colspan="4">No testimonials or reports yet.</td>
+                        </tr>
+                        @endforelse
                     </tbody>
                 </table>
         </div>
         </div>
     </section>
-    
+
 @endsection
-
-
-
-<script>
-        $(document).ready(function () {
-            $('#feedbackTable').DataTable();
-        });
-
-
-    function ConfirmDelete() {
-        var x = confirm("Are you sure you want to delete?");
-        if (x){
-            return true;
-        }
-        
-        else
-        {
-            event.preventDefault();
-            return false;
-        }
-        
-    }
-    </script>
-

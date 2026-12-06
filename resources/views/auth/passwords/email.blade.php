@@ -8,23 +8,21 @@
                 <div class="usrForms-header">{{ __('Reset Password') }}</div>
 
                 <div class="usrForms-body">
-
-                    <form method="POST" action="{{ route('password.email') }}">
+                    <form method="POST" action="{{ route('password.email') }}" novalidate>
                         @csrf
 
-                        @if (session('Status'))
+                        @if (session('status'))
                             {{-- Shown after the email has been sent --}}
                             <p class="usrForms-status" role="status">{{ session('status') }}</p>
                         @endif
 
-                        <p class="usrForms-subheader">Email the email  you registered with and we'll send you a link to choose a new password.</p>
-                        
-                        <div class="form-group row">
+                        <p class="usrForms-subheader">Enter the email you registered with and we'll send you a link to choose a new password.</p>
 
+                        <div class="form-group row">
                             <div class="col-md-6">
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                                <span></spa>
-                                <label for="email">{{ __('E-Mail Adress')}}</label>
+                                <span></span>
+                                <label for="email">{{ __('E-Mail Address') }}</label>
                             </div>
 
                             @error('email')

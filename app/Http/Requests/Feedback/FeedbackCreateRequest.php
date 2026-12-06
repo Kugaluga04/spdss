@@ -24,7 +24,7 @@ class FeedbackCreateRequest extends FormRequest
     public function rules()
     {
         return [
-            'type' => 'required|regex:~^[a-zA-Z0-9()-:.,!&\/ ]+$~',
+            'type' => 'required|in:testimonial,report',
             'testimonial' => 'required|regex:~^[a-zA-Z0-9()-:.,!&\/ ]+$~',
         ];
     }

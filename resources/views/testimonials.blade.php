@@ -102,6 +102,43 @@
         text-align: center;
             color: black;
     }
+
+    /* Posted testimonials: one white box per testimonial, with who and when underneath */
+    .testimonial-list {
+        width: 100%;
+        max-width: 1020px;
+        margin: 10px auto;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .testimonial-item {
+        background: white;
+        border-radius: 15px;
+        padding: 15px 20px;
+        margin: 10px 0;
+    }
+
+    .testimonial-item p {
+        margin: 0 0 8px;
+        font-size: 18px;
+    }
+
+    .testimonial-item small {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .page-status {
+        max-width: 500px;
+        margin: 10px auto;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: #e6f4ea;
+        color: #1e6b32;
+        text-align: center;
+        font-size: 16px;
+    }
 </style>
 
 <br>
@@ -110,6 +147,11 @@
 <div class="con">
   <h2>Testimonials and Reports</h2>
 </div>    
+
+@if (session('status'))
+  {{-- "Thanks, your testimonial has been posted." after sending one --}}
+  <p class="page-status" role="status">{{ session('status') }}</p>
+@endif
 <section class="container">
 <!-- hello--> 
   <div class="card">
@@ -151,5 +193,23 @@
               
      
   </div>
+</section>
+
+{{-- Every testimonial customers have posted, newest first. Reports are not shown here: only admins see those. --}}
+<section class="testimonial-list">
+  <div class="con">
+    <h2>What customers say</h2>
+  </div>
+
+  @forelse ($testimonials as $item)
+    <div class="testimonial-item">
+      <p>{{ $item->testimonial }}</p>
+      <small>by {{ $item->user->name ?? 'a former customer' }} @ {{ $item->created_at->timezone('America/Barbados')->format('g:i A, j M Y') }}</small>
+    </div>
+  @empty
+    <div class="testimonial-item">
+      <p>No testimonials yet. Be the first to leave one.</p>
+    </div>
+  @endforelse
 </section>
 @endsection

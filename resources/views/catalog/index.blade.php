@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>SPDSS</title>
- 	<link rel="preload" href="{{ asset('imgs/residential.jpg') }}" as="image" type="image/jpeg" fetchpriority="high">
- 	<link rel="preload" href="{{ asset('imgs/residential.webp') }}" as="image" type="image/webp" fetchpriority="high">
-    
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -98,7 +96,9 @@
             <a href="{{ url('/Guide') }}">Guide</a>
             <a href="{{ url('/contacts') }}">Contacts</a>
             <a href="{{ url('/testimonials') }}">Testimonials</a>
-            <a href="{{ url('/feedback') }}">Feedback</a>
+            @if (Auth::check() && Auth::user()->role == 'SPDSSAdministrator')
+                <a href="{{ url('/feedback') }}">Feedback</a>
+            @endif
             <a href="{{ url('/aboutus') }}">About us</a>
             <a href="{{ url('/FAQ') }}">FAQ</a>
         </div>

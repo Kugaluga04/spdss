@@ -136,6 +136,10 @@ form .col-md-7 br {
     transition: color .15s ease;    /* hides quickly when you click away */
 }
 
+.col-md-6 input:disabled::placeholder {
+    color: #adadad;                 /* locked boxes (Catalog ID, Feedback ID) keep their name inside */
+}
+
 .col-md-6 input:focus::placeholder {
     color: #adadad;
     transition: color .3s ease .15s; /* waits for the label to move up first */

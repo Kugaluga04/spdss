@@ -8,8 +8,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>SPDSS</title>
- 	<link rel="preload" href="{{ asset('imgs/residential.jpg') }}" as="image" type="image/jpeg" fetchpriority="high">
- 	<link rel="preload" href="{{ asset('imgs/residential.webp') }}" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="{{ asset('imgs/residential.jpg') }}" as="image" fetchpriority="high">
+
     <!-- Scripts -->
 
     <!-- Fonts -->
@@ -31,7 +31,9 @@
             <a href="{{ url('/insurance')}}">Insurance Calculator</a>
             <a href="{{ url('/contacts')}}">Contacts</a>
             <a href="{{ url('/testimonials')}}">Testimonials</a>
-            <a href="{{ url('/feedback')}}">Feedback</a>
+            @if (Auth::check() && Auth::user()->role == 'SPDSSAdministrator')
+                <a href="{{ url('/feedback')}}">Feedback</a>
+            @endif
             <a href="{{ url('/aboutus')}}">About us</a>
             <a href="{{ url('/FAQ')}}">FAQ</a>
         </div>
@@ -103,5 +105,6 @@
     </script>
     </script>
     <script src="{{ asset('js/sidebar.js')}}"></script>
+    <script src="{{ asset('js/forms.js')}}"></script>
 </body>
 </html>
