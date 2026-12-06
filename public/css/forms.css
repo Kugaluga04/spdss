@@ -86,7 +86,8 @@ form .col-md-7 br {
     transform: translateY(-50%);
     font-size: 16px;
     pointer-events: none;
-    transition: .5s;
+    /* smooth float: only these three change, with an ease curve instead of a flat .5s */
+    transition: top .3s ease, font-size .3s ease, color .3s ease;
 }
 
 .col-md-7 select {
@@ -101,23 +102,43 @@ form .col-md-7 br {
     width: 0%;
     height: 2px;
     background: #2691d9;
-    transition: .5s;
+    transition: width .3s ease;
 }
 
-.col-md-6 input:focus~label,
-.col-md-6 input:valid~label,
-.col-md-6 .input-cat-lbl,
+/* The label floats up into its own strip when:
+   - you click into the box (focus)
+   - the box has text in it (typed, saved, or filled in by the browser)
+   - the box is locked (disabled), like the Catalog ID
+   The rules look at the whole field (.col-md-6) with :focus-within and :has(),
+   so they work whether the label comes before or after the input in the HTML.
+   js/forms.js gives every box a blank placeholder, so ":not(:placeholder-shown)" means "has text". */
+.col-md-6:focus-within > label,
+.col-md-6:has(input[placeholder]:not(:placeholder-shown)) > label,
+.col-md-6:has(input:disabled) > label,
 .col-md-7 .input-cat-lbl {
     top: 12px;                      /* floats up into its own strip, above the typing area */
+    font-size: 14px;
     color: #2691d9;
 }
 
-/* Fields that already show their own text (placeholder or saved value) keep the label up,
-   so the label and the text never overlap */
-.col-md-6 input[placeholder]~label,
-.col-md-6 input:disabled~label {
+/* Same, for boxes the browser fills in itself (saved emails and passwords).
+   Kept in its own rule: a browser that doesn't know this selector would skip the whole rule. */
+.col-md-6:has(input:-webkit-autofill) > label {
     top: 12px;
+    font-size: 14px;
     color: #2691d9;
+}
+
+/* Catalog and feedback boxes have hint text (e.g. "Enter the price (e.g. 100000)").
+   It stays hidden while the label sits in the box, and fades in once you click in. */
+.col-md-6 input::placeholder {
+    color: transparent;
+    transition: color .15s ease;    /* hides quickly when you click away */
+}
+
+.col-md-6 input:focus::placeholder {
+    color: #adadad;
+    transition: color .3s ease .15s; /* waits for the label to move up first */
 }
 
 /* error messages under a field */
@@ -128,8 +149,13 @@ form .col-md-7 br {
     font-size: 14px;
 }
 
-.col-md-6 input:focus~span::before,
-.col-md-6 input:valid~span::before {
+/* Blue line under the box: grows on click, stays while the box has text */
+.col-md-6:focus-within > span::before,
+.col-md-6:has(input[placeholder]:not(:placeholder-shown)) > span::before {
+    width: 100%;
+}
+
+.col-md-6:has(input:-webkit-autofill) > span::before {
     width: 100%;
 }
 
@@ -219,4 +245,10 @@ form .col-md-6:has(> input[type="checkbox"]) > label {
 /* Error under a field that sits outside its column (reset password pages) */
 .usrForms .form-group > .invalid-feedback {
     color: #d9534f;
+}
+
+/* Stop the browser's pale blue autofill fill from covering the box */
+.col-md-6 input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px white inset;
+    transition: background-color 9999s;
 }
