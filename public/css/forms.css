@@ -204,3 +204,19 @@ form .col-md-6:has(> input[type="checkbox"]) > label {
     pointer-events: auto;
     cursor: pointer;
 }
+
+/* Reset password: the green "we have emailed your password reset link" message */
+.usrForms-status {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #e6f4ea;
+    color: #1e6b32;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Error under a field that sits outside its column (reset password pages) */
+.usrForms .form-group > .invalid-feedback {
+    color: #d9534f;
+}
